@@ -1,3 +1,8 @@
+# Site en noindex temporaire depuis le 04/12/2026 : chaque page porte
+# <meta name="robots" content="noindex, nofollow, noimageindex"> (voir CLAUDE.md, section SEO).
+# L'exploration doit rester autorisée ici : un robot qui n'a pas le droit de charger
+# une page ne peut pas lire son noindex, et l'adresse peut alors rester dans l'index.
+# Ne pas bloquer le site tant que la balise est en place.
 User-agent: *
 Allow: /
 

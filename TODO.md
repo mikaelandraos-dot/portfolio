@@ -2,6 +2,7 @@
 
 ## 🔴 Priorité haute
 
+- [ ] **Site en `noindex` temporaire (depuis le 04/12/2026)** : demandé par Mikaël « en attendant », motif non précisé. À lever quand il le décide ; procédure de réouverture dans `CLAUDE.md`, section SEO. D'ici là, les tâches SEO qui visent l'affichage dans les résultats (favicon 96×96, Search Console, sitemap) sont suspendues. Le retrait de l'index n'est effectif qu'après réexploration par Google et Bing (jours à semaines). Pour l'accélérer côté Google, Mikaël peut ouvrir dans Search Console **Suppressions → Nouvelle demande** et supprimer temporairement (environ six mois) toutes les URL du préfixe `https://www.mikaelandraos.fr/` : complément utile, le `noindex` restant le mécanisme durable.
 - [x] **Remplacer le placeholder L'Èze Harmonies** : le visuel typographique temporaire a été remplacé par une photo réelle du festival (`images/concert-leze-harmonies.jpg`). Les vraies maquettes de refonte / captures avant-après restent à ajouter si Mikaël souhaite enrichir la galerie du projet id 5.
 - [ ] **Créer le compte Behance** et réserver le pseudo `mikaelandraos` (le footer, la section contact et le JSON-LD pointent pour l'instant vers Malt — `docs/behance-kit.md` reste prêt pour quand le compte Behance existera).
 - [x] **Vérifier le profil LinkedIn + Malt** : slugs publics (`linkedin.com/in/mikael-andraos`, `malt.fr/profile/mikaelandraos`) confirmés par Mikaël.
