@@ -7,6 +7,7 @@ Guidance pour Claude Code (claude.ai/code) sur ce dépôt.
 Portfolio personnel de Mikaël Andraos — **« Stratégie créative & content marketing — SEO/GEO, Contenu, UX »** — entièrement en français.
 Site statique **multi-pages sans framework** : `index.html` (accueil, une seule page), `blog/index.html` (liste des articles, accessible via l'URL `/blog/`), `blog-articles/*.html` (articles individuels) et `404.html` (page d'erreur personnalisée, servie automatiquement par GitHub Pages). Aucune dépendance à l'exécution : la seule dépendance de développement est Tailwind.
 Hébergé sur GitHub Pages : pousser sur `main` déclenche le workflow qui compile et publie — https://www.mikaelandraos.fr/
+⚠️ **Depuis le 04/12/2026, le site est en `noindex` temporaire** (accessible, mais retiré des moteurs de recherche) : lire la section SEO avant de toucher à `robots.txt`, au sitemap ou aux balises du `<head>`.
 
 ## Développement
 
@@ -117,6 +118,12 @@ Articles dans `blog-articles/*.html`, listés par le tableau `articlesData` en b
 
 ## SEO
 
+- **⚠️ Site en `noindex` temporaire (depuis le 04/12/2026, demandé par Mikaël « en attendant »).** Les 13 pages indexables portent `<meta name="robots" content="noindex, nofollow, noimageindex">`, juste avant le `canonical`. Le site reste accessible par lien direct ; il sort des résultats au fil des réexplorations de Google et Bing. `404.html` garde son propre `noindex`, permanent : ne pas le retirer. Tant que ça dure :
+  - **Ne jamais bloquer l'exploration dans `robots.txt`.** Un robot qui n'a pas le droit de charger une page ne lit pas son `noindex` : l'adresse peut alors rester dans l'index. `robots.txt` reste donc sur `Allow: /`.
+  - **`sitemap.xml` reste en place, volontairement** : il accélère la réexploration, donc la prise en compte du `noindex`. Search Console le signalera comme « URL envoyée marquée noindex » : c'est attendu.
+  - **Toute nouvelle page reprend la balise.** `scripts/verifier-pages.py` le contrôle (constante `SITE_NOINDEX`) et fait échouer le workflow dans le cas contraire.
+  - **Limites** : GitHub Pages ne permet pas d'en-têtes HTTP (`X-Robots-Tag`), donc rien ne couvre les fichiers non HTML (images, vidéos). Les robots d'IA (GPTBot, ClaudeBot, PerplexityBot…) ne sont pas fiablement concernés par `noindex` : ils se règlent par des règles propres à chaque robot dans `robots.txt`, non posées ici.
+  - **Pour rouvrir** : passer `SITE_NOINDEX` à `False`, retirer la balise des 13 pages (`sed -i '/content="noindex, nofollow, noimageindex"/d' index.html faq.html blog/index.html blog-articles/*.html`), vérifier (`python3 scripts/verifier-pages.py`), publier, puis soumettre `sitemap.xml` dans Search Console et y demander l'indexation de l'accueil, du blog et des articles piliers. Compter plusieurs semaines, d'autant plus que le `noindex` aura duré.
 - `<head>` : meta description, canonical, Open Graph/Twitter, JSON-LD `Person` (`sameAs` : LinkedIn + Malt). Tenir aligné avec le positionnement.
 - `robots.txt` et `sitemap.xml` à la racine — mettre à jour `<lastmod>` lors de changements de contenu.
 - URLs absolues basées sur GitHub Pages ; à remplacer si un domaine perso est acheté.

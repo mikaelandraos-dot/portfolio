@@ -3,8 +3,8 @@
 
 Reprend les contrôles qui étaient faits à la main : HTML bien formé, JSON-LD
 valide, liens internes et images qui existent, feuille de style compilée
-présente, et respect des règles standing du blog (pas de légende sous les
-illustrations, alt vide).
+présente, état d'indexation du site (constante SITE_NOINDEX) et respect des
+règles standing du blog (pas de légende sous les illustrations, alt vide).
 
 Usage : python3 scripts/verifier-pages.py
 Sortie : code 0 si tout passe, 1 sinon (ce qui fait échouer le workflow).
@@ -22,6 +22,12 @@ from urllib.parse import unquote, urlparse
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 erreurs: list[str] = []
+
+# Site en noindex temporaire depuis le 04/12/2026 (voir CLAUDE.md, section SEO).
+# True  : chaque page doit porter <meta name="robots" content="noindex…">.
+# False : plus aucune page ne doit en porter (sauf 404.html, dont le noindex est
+#         permanent) : on vérifie ainsi qu'aucune balise n'a été oubliée en rouvrant.
+SITE_NOINDEX = True
 
 
 def pages() -> list[str]:
@@ -83,6 +89,18 @@ def verifier(fichier: str) -> None:
         erreurs.append(f'{fichier} : référence au CDN Tailwind restée en place')
     if not re.search(r'<link rel="stylesheet" href="[^"]*assets/site\.css">', source):
         erreurs.append(f'{fichier} : la feuille assets/site.css n\'est pas liée')
+
+    # -- Indexation ---------------------------------------------------------
+    robots = re.search(r'<meta name="robots" content="([^"]*)"', source)
+    noindex = bool(robots and 'noindex' in robots.group(1))
+    if SITE_NOINDEX and not noindex:
+        erreurs.append(
+            f'{fichier} : <meta name="robots" content="noindex…"> absente alors '
+            f'que le site est en noindex (SITE_NOINDEX, voir CLAUDE.md).')
+    elif not SITE_NOINDEX and noindex and fichier != '404.html':
+        erreurs.append(
+            f'{fichier} : noindex resté en place alors que SITE_NOINDEX est '
+            f'désactivé (voir CLAUDE.md).')
 
     # -- Images et liens internes ------------------------------------------
     for src in re.findall(r'<img[^>]+src="([^"]+)"', source):
